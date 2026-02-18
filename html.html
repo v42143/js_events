@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            transition: background-color 0.3s;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .counter {
+            font-size: 24px;
+            margin: 20px;
+            font-weight: bold;
+        }
+        .reset-btn {
+            background-color: #f44336;
+        }
+        .reset-btn:hover {
+            background-color: #da190b;
+        }
+    </style>
+</head>
+<body>
+    <h1>Задания</h1>
+    
+    <h2>Задание 1 и 2: Кнопка с alert</h2>
+    <button onclick="showAlert()">Нажми меня</button>
+    
+    <h2>Задание 3: Смена текста заголовка</h2>
+    <h1 id="mainTitle">Заголовок старый</h1>
+    <button onclick="changeTitle()">Изменить заголовок</button>
+    
+    <h2>Задание 4: Смена цвета фона</h2>
+    <button onclick="changeBackgroundColor()">Сменить цвет фона</button>
+    
+    <h2>Задание 5: Счётчик кликов</h2>
+    <button onclick="incrementCounter()">+1</button>
+    <div class="counter" id="counterDisplay">0</div>
+    <button class="reset-btn" onclick="resetCounter()">Сброс</button>
+
+    <script>
+        function showAlert() {
+            alert(":3");
+        }
+
+        function changeTitle() {
+            const title = document.getElementById('mainTitle');
+            title.textContent = 'А вот новый заголовок';
+        }
+
+        function changeBackgroundColor() {
+            const colors = ['#a38a8a', '#8b86a8', '#a886a3', '#95a38a'];
+        
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.style.backgroundColor = randomColor;
+            document.body.style.color = 'white';
+            
+            console.log('Цвет фона изменён на:', randomColor);
+        }
+
+        let clickCount = 0;
+        
+        function incrementCounter() {
+            clickCount++;
+            updateCounterDisplay();
+        }
+        
+        function resetCounter() {
+            clickCount = 0;
+            updateCounterDisplay();
+        }
+        
+        function updateCounterDisplay() {
+            const display = document.getElementById('counterDisplay');
+            display.textContent = clickCount;
+        }
+    </script>
+</body>
+</html>
